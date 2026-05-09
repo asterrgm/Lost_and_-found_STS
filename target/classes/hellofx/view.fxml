@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox alignment="TOP_CENTER" spacing="0" style="-fx-background-color: #F5EFE6;" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="hellofx.controllers.ViewController">
+
+    <!-- ===== PAGE CONTENT ===== -->
+    <VBox spacing="16" style="-fx-padding: 28 40 28 40;" VBox.vgrow="ALWAYS">
+
+        <!-- Page Title + Back Button Icons on Right -->
+        <HBox alignment="CENTER_LEFT" spacing="8">
+            <Label prefHeight="45.0" prefWidth="228.0" style="-fx-text-fill: #1A4A6B; -fx-font-size: 30px; -fx-font-weight: bold;" text="View Lost Items" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Button onAction="#handleGoBack" prefHeight="45.0" prefWidth="50.0" style="-fx-background-color: transparent; -fx-text-fill: #1A4A6B; -fx-font-size: 30px; -fx-cursor: hand; -fx-border-color: transparent;" text="◀" />
+        </HBox>
+
+        <!-- Search and Filter Bar -->
+        <HBox alignment="CENTER" spacing="10">
+            <TextField fx:id="searchField" prefWidth="300" promptText="Search items..." style="-fx-font-size: 12px; -fx-padding: 8;" />
+            <ComboBox fx:id="filterCombo" prefWidth="200" promptText="Filter by..." style="-fx-font-size: 12px;" />
+            <Button onAction="#handleSearch" style="-fx-background-color: #1A4A6B; -fx-text-fill: #E8A838; -fx-font-size: 12px; -fx-padding: 8 20 8 20; -fx-cursor: hand;" text="Search" />
+            <Button onAction="#handleReset" style="-fx-background-color: #1A4A6B; -fx-text-fill: #E8A838; -fx-font-size: 12px; -fx-padding: 8 20 8 20; -fx-cursor: hand;" text="Reset" />
+        </HBox>
+
+        <TableView fx:id="approvedTable" prefHeight="350" prefWidth="950" style="-fx-background-color: White; -fx-border-color: #E8A838; -fx-border-width: 2; -fx-table-cell-border-color: #E8A838;">
+            <columns>
+                <TableColumn fx:id="itemNameColumn" prefWidth="160" sortable="true" style="-fx-alignment: CENTER;" text="Item Name" />
+                <TableColumn fx:id="foundByColumn" prefWidth="140" sortable="true" style="-fx-alignment: CENTER;" text="Found By" />
+                <TableColumn fx:id="dateFoundColumn" prefWidth="120" sortable="true" style="-fx-alignment: CENTER;" text="Date Found" />
+                <TableColumn fx:id="descriptionColumn" prefWidth="200" sortable="false" style="-fx-alignment: CENTER;" text="Description" />
+                <TableColumn fx:id="attachmentColumn" prefWidth="160" sortable="false" style="-fx-alignment: CENTER;" text="Attachment" />
+                <TableColumn fx:id="actionColumn" prefWidth="130" sortable="false" style="-fx-alignment: CENTER;" text="Action" />
+            </columns>
+        </TableView>
+    </VBox>
+</VBox>
