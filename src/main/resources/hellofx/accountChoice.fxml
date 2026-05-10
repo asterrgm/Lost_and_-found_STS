@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox alignment="TOP_CENTER" spacing="25" style="-fx-background-color:#FAF0E6; -fx-padding: 30;" prefHeight="450" prefWidth="630" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="hellofx.controllers.AccountChoiceController">
+
+        <Label style="-fx-text-fill: #E8A020; -fx-font-size: 40px; -fx-font-weight: bold;" text="Choose Account Type" />
+        
+        <Label style="-fx-text-fill: #555555; -fx-font-size: 13px;" text="Select how you want to proceed:" />
+
+        <HBox alignment="CENTER" spacing="30">
+                
+                <!-- USER OPTION CARD -->
+                <VBox alignment="CENTER" spacing="12" style="-fx-background-color: white; -fx-background-radius: 12; -fx-padding: 25; -fx-border-color: #1B3A5C; -fx-border-width: 2.5; -fx-border-radius: 12;" prefWidth="230" prefHeight="250">
+                        <Label style="-fx-text-fill: #1B3A5C; -fx-font-size: 50px;" text="👤" />
+                        <Label style="-fx-text-fill: #1B3A5C; -fx-font-size: 22px; -fx-font-weight: bold;" text="User" />
+                        <Label style="-fx-text-fill: #555555; -fx-font-size: 12px; -fx-text-alignment: center;" text="Report lost items, view items,&#10;and retrieve belongings" textAlignment="CENTER" wrapText="true" />
+                        <Button fx:id="userButton" onAction="#continueAsUser" prefHeight="45" prefWidth="190" style="-fx-background-color: #1B3A5C; -fx-text-fill: white; -fx-font-size: 13px; -fx-font-weight: bold; -fx-cursor: hand; -fx-padding: 10; -fx-background-radius: 6;" text="Continue as User">
+                                <VBox.margin>
+                                        <Insets top="10.0" />
+                                </VBox.margin>
+                        </Button>
+                </VBox>
+                
+                <!-- ADMIN OPTION CARD -->
+                <VBox alignment="CENTER" spacing="12" style="-fx-background-color: white; -fx-background-radius: 12; -fx-padding: 25; -fx-border-color: #E8A020; -fx-border-width: 2.5; -fx-border-radius: 12;" prefWidth="230" prefHeight="250">
+                        <Label style="-fx-text-fill: #E8A020; -fx-font-size: 50px;" text="🔐" />
+                        <Label style="-fx-text-fill: #E8A020; -fx-font-size: 22px; -fx-font-weight: bold;" text="Admin" />
+                        <Label style="-fx-text-fill: #555555; -fx-font-size: 12px; -fx-text-alignment: center;" text="Approve item reports,&#10;manage system" textAlignment="CENTER" wrapText="true" />
+                        <Button fx:id="adminButton" onAction="#continueAsAdmin" prefHeight="45" prefWidth="190" style="-fx-background-color: #E8A020; -fx-text-fill: #013D5A; -fx-font-size: 13px; -fx-font-weight: bold; -fx-cursor: hand; -fx-padding: 10; -fx-background-radius: 6;" text="Continue as Admin">
+                                <VBox.margin>
+                                        <Insets top="10.0" />
+                                </VBox.margin>
+                        </Button>
+                </VBox>
+                
+        </HBox>
+
+</VBox>
+

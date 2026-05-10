@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane prefHeight="600" prefWidth="1000" style="-fx-background-color:#FAF0E6;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="hellofx.controllers.LoginController">
+
+        <!-- TOP NAV BAR -->
+        <top>
+                <HBox alignment="CENTER_LEFT" prefHeight="61.0" prefWidth="1000.0" spacing="20" style="-fx-background-color: #013D5A; -fx-padding: 15;">
+                        <Label style="-fx-text-fill: #E8A020; -fx-font-size: 60px; -fx-font-weight: bold;" text="ReclaimHub">
+                                <HBox.margin>
+                                        <Insets right="10.0" />
+                                </HBox.margin>
+                        </Label>
+                        <Label style="-fx-text-fill: #E8A020; -fx-font-size: 17px;" text="Digital Lost and Found system for Students" />
+                        <Region HBox.hgrow="ALWAYS" />
+                </HBox>
+        </top>
+
+        <!-- MAIN CONTENT -->
+        <center>
+                <StackPane fx:id="contentArea" style="-fx-alignment: center;">
+                        
+                        <!-- LOGIN CHOICE SCREEN -->
+                        <VBox fx:id="choiceScreen" alignment="CENTER" spacing="30" style="-fx-padding: 50;">
+                                
+                                <Label style="-fx-text-fill:#555555; -fx-font-size:16px; -fx-font-style:italic;" text="Welcome to" />
+                                
+                                <Label style="-fx-text-fill: #E8A020; -fx-font-size: 70px; -fx-font-weight: bold;" text="ReclaimHub">
+                                        <VBox.margin>
+                                                <Insets top="-20.0" />
+                                        </VBox.margin>
+                                </Label>
+                                
+                                <Label style="-fx-text-fill: #1B3A5C; -fx-font-size: 20px; -fx-font-weight: bold;" text="Choose your account type to continue:">
+                                        <VBox.margin>
+                                                <Insets top="20.0" />
+                                        </VBox.margin>
+                                </Label>
+                                
+                                <HBox alignment="CENTER" spacing="40">
+                                        
+                                        <!-- USER LOGIN CARD -->
+                                        <VBox alignment="CENTER" spacing="15" style="-fx-background-color: #F5F5F5; -fx-background-radius: 10; -fx-padding: 40; -fx-border-color: #1B3A5C; -fx-border-width: 2; -fx-border-radius: 10;" prefWidth="280" prefHeight="280">
+                                                <Label style="-fx-text-fill: #1B3A5C; -fx-font-size: 50px;" text="👤" />
+                                                <Label style="-fx-text-fill: #1B3A5C; -fx-font-size: 24px; -fx-font-weight: bold;" text="User Login" />
+                                                <Label style="-fx-text-fill: #555555; -fx-font-size: 13px; -fx-text-alignment: center;" text="Report, retrieve, and view&#10;lost items" textAlignment="CENTER" wrapText="true" />
+                                                <Button onAction="#loginAsUser" prefHeight="45" prefWidth="200" style="-fx-background-color: #1B3A5C; -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold; -fx-cursor: hand; -fx-padding: 10; -fx-background-radius: 5;" text="Continue as User">
+                                                        <VBox.margin>
+                                                                <Insets top="20.0" />
+                                                        </VBox.margin>
+                                                </Button>
+                                        </VBox>
+                                        
+                                        <!-- ADMIN LOGIN CARD -->
+                                        <VBox alignment="CENTER" spacing="15" style="-fx-background-color: #F5F5F5; -fx-background-radius: 10; -fx-padding: 40; -fx-border-color: #E8A020; -fx-border-width: 2; -fx-border-radius: 10;" prefWidth="280" prefHeight="280">
+                                                <Label style="-fx-text-fill: #E8A020; -fx-font-size: 50px;" text="🔐" />
+                                                <Label style="-fx-text-fill: #E8A020; -fx-font-size: 24px; -fx-font-weight: bold;" text="Admin Login" />
+                                                <Label style="-fx-text-fill: #555555; -fx-font-size: 13px; -fx-text-alignment: center;" text="Approve and manage&#10;lost items" textAlignment="CENTER" wrapText="true" />
+                                                <Button onAction="#showAdminPasswordField" prefHeight="45" prefWidth="200" style="-fx-background-color: #E8A020; -fx-text-fill: #013D5A; -fx-font-size: 14px; -fx-font-weight: bold; -fx-cursor: hand; -fx-padding: 10; -fx-background-radius: 5;" text="Continue as Admin">
+                                                        <VBox.margin>
+                                                                <Insets top="20.0" />
+                                                        </VBox.margin>
+                                                </Button>
+                                        </VBox>
+                                        
+                                </HBox>
+                                
+                        </VBox>
+                        
+                        <!-- ADMIN PASSWORD SCREEN -->
+                        <VBox fx:id="adminPasswordScreen" alignment="CENTER" spacing="20" style="-fx-padding: 50; -fx-visibility: hidden;" visible="false">
+                                
+                                <Label style="-fx-text-fill: #E8A020; -fx-font-size: 50px; -fx-font-weight: bold;" text="🔐" />
+                                
+                                <Label style="-fx-text-fill: #1B3A5C; -fx-font-size: 28px; -fx-font-weight: bold;" text="Admin Access" />
+                                
+                                <Label style="-fx-text-fill: #555555; -fx-font-size: 14px;" text="Please enter the admin password to continue" />
+                                
+                                <VBox style="-fx-background-color: white; -fx-background-radius: 10; -fx-padding: 30; -fx-border-color: #E8A020; -fx-border-width: 2; -fx-border-radius: 10;" spacing="15" alignment="CENTER">
+                                        
+                                        <Label style="-fx-text-fill: #1B3A5C; -fx-font-size: 14px; -fx-font-weight: bold;" text="Password:" />
+                                        
+                                        <PasswordField fx:id="adminPassword" style="-fx-font-size: 14px; -fx-padding: 10; -fx-control-inner-background: #F5F5F5;" promptText="Enter admin password" prefWidth="300" />
+                                        
+                                        <Label fx:id="errorLabel" style="-fx-text-fill: #E63946; -fx-font-size: 13px; -fx-font-weight: bold;" text="" />
+                                        
+                                        <HBox alignment="CENTER" spacing="15">
+                                                <Button onAction="#loginAsAdmin" prefHeight="45" prefWidth="150" style="-fx-background-color: #E8A020; -fx-text-fill: #013D5A; -fx-font-size: 14px; -fx-font-weight: bold; -fx-cursor: hand; -fx-padding: 10; -fx-background-radius: 5;" text="Login" />
+                                                <Button onAction="#backToChoice" prefHeight="45" prefWidth="150" style="-fx-background-color: #1B3A5C; -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold; -fx-cursor: hand; -fx-padding: 10; -fx-background-radius: 5;" text="Back" />
+                                        </HBox>
+                                        
+                                </VBox>
+                                
+                        </VBox>
+                        
+                </StackPane>
+        </center>
+
+</BorderPane>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="hellofx.controllers.NotificationsPageController"
+            prefWidth="1000" prefHeight="600"
+            style="-fx-background-color:white;">
+    <top>
+        <HBox alignment="CENTER_LEFT" prefHeight="61.0" prefWidth="1000.0" spacing="20" style="-fx-background-color: #013D5A; -fx-padding: 15;">
+            <Label text="ReclaimHub" style="-fx-text-fill: #E8A020; -fx-font-size: 40px; -fx-font-weight: bold;" />
+            <Label text="Digital Lost and Found system for Students" style="-fx-text-fill: #E8A020; -fx-font-size: 14px;" />
+            <Region HBox.hgrow="ALWAYS" />
+        </HBox>
+    </top>
+    <center>
+
+        <VBox alignment="CENTER" spacing="20">
+
+            <HBox alignment="CENTER_LEFT" spacing="8">
+                <Label text="Notifications"
+                       style="-fx-text-fill:gold; -fx-font-size:26px; -fx-font-weight:bold;"/>
+                <Region HBox.hgrow="ALWAYS" />
+                <Button text="◀" onAction="#handleGoBack" style="-fx-background-color: transparent; -fx-text-fill: gold; -fx-font-size: 28px; -fx-cursor: hand; -fx-border-color: transparent;" />
+            </HBox>
+
+            <ListView fx:id="notificationList"
+                      prefWidth="500"
+                      prefHeight="400"/>
+
+        </VBox>
+
+    </center>
+
+</BorderPane>
